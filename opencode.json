@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+  "agents": {
+    "title": {
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free"
+    },
+    "compaction": {
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free"
+    }
+  },
+  "instructions": [
+    "LESSONS.md"
+  ],
+  "share": "disabled",
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "openrouter", "effect": "allow" },
+    { "action": "mcp.use", "resource": "blender", "effect": "deny" }
+  ],
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env*", "effect": "deny" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "SPEC.md", "effect": "deny" },
+    { "action": "edit", "resource": "data/*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" }
+  ]
+}
