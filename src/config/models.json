@@ -1,4 +1,20 @@
 {
-  "jon-snow": "nvidia/nemotron-3.5-super-vl:free",
-  "judge-a": "nvidia/nemotron-3.5-super-vl:free"
+  "1": {
+    "jon-snow": "nvidia/nemotron-3.5-super-vl:free",
+    "tyrion-lannister": "nvidia/nemotron-3.5-super-vl:free",
+    "daenerys-targaryen": "nvidia/nemotron-3.5-super-vl:free",
+    "grey-worm": "nvidia/nemotron-3.5-super-vl:free",
+    "judge-a": "nvidia/nemotron-3.5-super-vl:free",
+    "judge-b": "nvidia/nemotron-3.5-super-vl:free",
+    "judge-c": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "2": {
+    "jon-snow": "nvidia/nemotron-3.5-super-vl:free",
+    "tyrion-lannister": "z-ai/glm-5.3:free",
+    "daenerys-targaryen": "google/gemma-4-31b-it:free",
+    "grey-worm": "prime-intellect/intellect-4:free",
+    "judge-a": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "judge-b": "google/gemma-4-26b-a4b-it:free",
+    "judge-c": "recursive/flint-v1.1:free"
+  }
 }

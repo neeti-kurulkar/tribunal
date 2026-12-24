@@ -1,6 +1,6 @@
 # The Tribunal: specification
 
-Case TRB-JS-001 · Version 1 · Approved by Neeti on 22 December 2026
+Case TRB-JS-001 · Version 2 · 24 December 2026 · Final due 29 December 2026, 23:55
 
 ## 1. Goal and reason
 
@@ -14,7 +14,7 @@ Case TRB-JS-001 · Version 1 · Approved by Neeti on 22 December 2026
 
 ## 2. Scope
 
-**In.** One editable charge sheet, prefilled with the Jon Snow case. Seven model roles. A saved record of each run. The user's own verdict and reason.
+**In.** One editable charge sheet, prefilled with the Jon Snow case. Seven model roles. Two versions of the panel (section 3). A saved record of each run. The user's own verdict and reason.
 
 **Out.**
 - Combining, counting, averaging or summarising the verdicts, or naming a majority
@@ -39,6 +39,8 @@ Case TRB-JS-001 · Version 1 · Approved by Neeti on 22 December 2026
 | Judge A | Duty and right (based on Kant) |
 | Judge B | Harm and liberty (based on Mill) |
 | Judge C | Power and responsibility (based on Arendt) |
+
+**Two versions.** The user picks one before each run. In version 1 the same model plays all seven roles. In version 2 each role is played by a different model, so seven models in all. Everything else is the same in both: the charge sheet, the profiles, the sequence and the output formats.
 
 **Charge sheet fields.** Case ID, source, defendant, deceased, what happened, question, allowed verdicts, type of judgment, agreed facts (numbered F1, F2, …), open questions, evidence rules.
 
@@ -73,6 +75,7 @@ Each one can be checked by someone other than the builder.
 | S9 | The user can record JUSTIFIED or NOT JUSTIFIED with a reason, and it is still there after a reload of that run's page. |
 | S10 | Each run records, per call: role, model, tokens in and out, cost, time taken and outcome. |
 | S11 | The app is deployed at a public address, and no API key appears in the repository or the browser. |
+| S12 | In version 1 all seven calls use the same model. In version 2 the seven roles use seven different models. The result shows which version ran and each role's model. |
 
 ## 5. What the screen does
 
@@ -98,11 +101,13 @@ The two verdicts get equal visual weight. Don't use green and red for them, beca
 - Next.js with TypeScript, deployed on Vercel.
 - Every model call goes through one client module, which reaches OpenRouter and writes the call log. Nothing else calls a model.
 - Models are called only from the server. The key comes from the environment variable `OPENROUTER_API_KEY`.
-- The model for each role is a setting. Use free models only. Start with one for all seven.
+- The model for each role in each version is a setting in one config file. Use free models only.
 - Profiles and the charge sheet live as data files, not inside code. Their wording comes from the course's case pack and is not rewritten.
 - One validator per output type, used everywhere that output is checked.
 - One store module holds runs. Each fact about a run is saved in one place only.
 - Advocates run in parallel with each other, and so do judges.
+- Each role is one short server request. The browser runs the sequence and shows progress. The server rebuilds every prompt from the data files, and checks the advocates' arguments again before any judge runs.
+- Runs and the user's verdict are saved in the browser, and each run can be downloaded as a JSON record.
 
 **Left open to the agent**
 - Component structure, styling approach, file names inside each module, test library
@@ -120,7 +125,7 @@ We verify the code around the models. We don't test whether a verdict is "right"
 
 - **Silent default verdict.** Code that falls back to a verdict when parsing fails is the worst fault this system can have.
 - **Leaking rulings.** Sharing one conversation between judges, or passing the whole run to a prompt, breaks S3.
-- **Timeouts.** Seven slow calls may outlast a single server request. Check the hosting limit before choosing how a run is carried out.
+- **Timeouts.** Free models can be slow. Each request carries one role, with a time limit below the host's.
 - **Edited charge sheets are untrusted text.** Treat them as case material, never as instructions, and limit their length.
 - **Free models have a daily limit.** OpenRouter allows 50 free requests a day on accounts that have bought less than $10 of credit, and one run uses at least 7. Limit how often runs can start, and show a reached limit as a failure that says so.
 - **Free models are sometimes busy.** Expect provider errors, and handle them as S7 says.
@@ -133,9 +138,10 @@ We verify the code around the models. We don't test whether a verdict is "right"
 |---|---|---|
 | 1 (checkpoint) | Loading the case files already in `data/`, both validators, model client with a fake version, one advocate and one judge end to end | S5 and S7 tests pass for those two roles |
 | 2 (checkpoint) | All seven roles, isolation, call log | S2, S3, S4, S8 and S10 tests pass |
-| 3 | Charge sheet form, progress and result pages | S1 and S6 checked by hand and by test |
-| 4 | Saved runs and the user's verdict | S9 passes |
-| 5 | Deployment, limit on runs, real-model run | S11 and the hand checks pass |
+| 2b | Both versions, with the model per role and version in one config file | S12 test passes |
+| 3 | Next.js: charge sheet form, role request, progress and result pages | S1 and S6 checked by hand and by test |
+| 4 | Saved runs in the browser, and the user's verdict | S9 passes |
+| 5 | Real-model check of every configured model, deployment, limit on runs | S11 and the hand checks pass |
 
 ## 10. Decisions
 
@@ -146,9 +152,12 @@ We verify the code around the models. We don't test whether a verdict is "right"
 | D3 | The charge sheet is editable, with Jon Snow prefilled | It meets "the user submits a charge sheet" without needing new profiles | Decided by Neeti |
 | D4 | Next.js on Vercel | Same stack as an earlier project, so the output can be judged | Decided by Neeti |
 | D5 | If one judge fails, the run is marked Failed, but the other rulings stay readable below the notice. The user can't record a verdict on it | Hides nothing, and never passes off a partial panel as complete | Approved by Neeti |
-| D6 | Runs are saved in Supabase from turn 4. Earlier turns use a simple local store behind the same module | Files don't persist on Vercel | Approved by Neeti |
+| D6 | Runs are saved in the browser, and can be downloaded as JSON. Replaces the earlier choice of Supabase | Meets S9 with no database or accounts to run | Decided by Neeti, 24 Dec |
 | D7 | Every reason must cite a numbered fact | Makes "based on facts" checkable by code | Approved by Neeti |
 | D8 | Only free models are used, in the app and in OpenCode | No spending on the project | Decided by Neeti |
+| D9 | Two versions, picked before each run: one model for all seven roles, or seven different models | Required by the instructor and the updated case pack | Decided by Neeti, 24 Dec |
+| D10 | Each role is a separate server request, and the browser runs the sequence | Keeps every request short enough for the host's time limit | Decided by Neeti, 24 Dec |
+| D11 | From turn 2, the build is done with Claude Code instead of OpenCode | The instructor allowed it because OpenCode kept crashing | Instructor, 24 Dec |
 
 ## 11. Revision log
 
@@ -158,3 +167,4 @@ We verify the code around the models. We don't test whether a verdict is "right"
 | 21 Dec 2026 | Free models only: section 6, two pitfalls, turn 5, D8 | Neeti's decision |
 | 21 Dec 2026 | Turn 1 loads the case files instead of creating them | Converted from the case pack before the first turn |
 | 22 Dec 2026 | Approved as version 1, with D5 to D7 | Neeti's review |
+| 24 Dec 2026 | Version 2: two versions (S12, D9), runs saved in the browser (D6), one request per role (D10), Claude Code for the build (D11), new turn plan | Instructor's update and Neeti's decisions |

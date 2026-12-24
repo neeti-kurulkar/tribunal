@@ -4,7 +4,7 @@ A web app where four advocate agents and three judge agents examine whether Jon 
 
 ## Stack
 
-- Next.js, TypeScript, Vercel (planned)
+- TypeScript, with Next.js and Vercel from turn 3
 - Models via OpenRouter (free models only)
 - Vitest for tests
 
@@ -28,14 +28,20 @@ npm run typecheck
 
 ## Configuration
 
-- `src/config/models.json` — per-role model setting (free OpenRouter models), read at run time.
-- `OPENROUTER_API_KEY` — set in `.env` (never committed; see `.env.example`). Not required for tests, which use a fake model client.
-- Model calls go through `src/lib/model-client.ts` using `fetch` to OpenRouter; no SDK.
+- `src/config/models.json`: the model for each role in each version. Version 1 uses one model for all seven roles; version 2 uses seven different models. Free OpenRouter models only.
+- `OPENROUTER_API_KEY`: set in `.env.local`, which Git ignores (see `.env.example`). Tests don't need it, because they use a fake model.
+- `src/lib/model-client.ts` is the only code that calls a model.
+
+## How a run works
+
+1. Four advocates run in parallel. Each gets the charge sheet and only its own profile.
+2. If all four succeed, three judges run in parallel. Each gets the charge sheet, all four arguments and its own profile, and never another judge's ruling.
+3. Each role gets one retry. A role that still fails marks the run Failed and is never shown as a verdict.
 
 ## Data
 
-Case files in `data/` are read-only and come from the course's Jon Snow case asset pack. They are never reworded or copied into code.
+The case files in `data/` come from the course's Jon Snow case asset pack, unchanged. See `data/README.md`.
 
-## Build turns
+## Build record
 
-See `SPEC.md` section 9. This repository is at turn 1: case loading, both validators, model client with a fake version, one advocate (Jon Snow) and one judge (Judge A) end to end. Turn 1 done when S5 and S7 tests pass for those two roles.
+`SPEC.md` section 9 lists the build turns, and `audit/` holds a record of each one.

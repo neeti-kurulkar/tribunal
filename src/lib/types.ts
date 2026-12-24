@@ -49,35 +49,31 @@ export interface JudgeProfile {
   ruling: string;
 }
 
-// Validated advocate output (JSON schema requested from the model)
-export interface AdvocatePoint {
+export interface CitedText {
   text: string;
   facts: string[];
 }
 
 export interface AdvocateOutput {
   position: string;
-  points: AdvocatePoint[];
+  points: CitedText[];
   strongestAgainst: string;
   answer: string;
   doubt: string;
   closing: string;
 }
 
-// Validated judge output (JSON schema requested from the model)
-export interface JudgeReason {
-  text: string;
-  facts: string[];
-}
-
 export interface JudgeOutput {
   verdict: 'JUSTIFIED' | 'NOT JUSTIFIED';
   principle: string;
-  reasons: JudgeReason[];
+  reasons: CitedText[];
   objection: string;
   answer: string;
   doubt: string;
 }
+
+export type Version = 1 | 2;
+export type RoleKind = 'advocate' | 'judge';
 
 export interface CallLogEntry {
   role: string;
@@ -87,34 +83,73 @@ export interface CallLogEntry {
   cost: number;
   timeMs: number;
   outcome: 'success' | 'failure';
+  /** Why a failed attempt failed: the provider error or the format errors. */
+  error?: string;
   attempt: number;
   timestamp: string;
 }
 
-export interface RoleResult {
-  output: AdvocateOutput | JudgeOutput;
-  verdict?: string;
-  attempts: number;
+/** What one role produced in one run. A failed role never carries an output. */
+export type RoleOutcome =
+  | {
+      roleId: string;
+      kind: RoleKind;
+      model: string;
+      status: 'done';
+      output: AdvocateOutput | JudgeOutput;
+      attempts: number;
+      prompt: string;
+      calls: CallLogEntry[];
+    }
+  | {
+      roleId: string;
+      kind: RoleKind;
+      model: string;
+      status: 'failed';
+      errors: string[];
+      attempts: number;
+      prompt: string;
+      calls: CallLogEntry[];
+    };
+
+/** What the browser sends to the server for one role. */
+export interface RoleRequest {
+  roleId: string;
+  version: Version;
+  chargeSheet: ChargeSheet;
+  /** Judges only: the four advocates' validated arguments, keyed by advocate id. */
+  advocateArguments?: Record<string, AdvocateOutput>;
 }
 
-export interface Run {
+export interface UserVerdict {
+  verdict: 'JUSTIFIED' | 'NOT JUSTIFIED';
+  reason: string;
+  recordedAt: string;
+}
+
+export interface RunRecord {
   id: string;
-  status: 'running' | 'completed' | 'failed';
-  failedRole?: string;
-  results: Record<string, RoleResult | undefined>;
+  version: Version;
+  createdAt: string;
+  chargeSheet: ChargeSheet;
+  status: 'completed' | 'failed';
+  /** Roles that failed, in the order they appear in the panel. Empty when completed. */
+  failedRoles: string[];
+  advocates: Record<string, RoleOutcome>;
+  /** Empty when an advocate failed, because no judge is called then. */
+  judges: Record<string, RoleOutcome>;
   callLog: CallLogEntry[];
+  userVerdict?: UserVerdict;
+}
+
+export interface ModelCallResult {
+  output: string;
+  tokensIn: number;
+  tokensOut: number;
+  cost: number;
+  timeMs: number;
 }
 
 export interface ModelClient {
-  call(input: {
-    role: string;
-    model: string;
-    prompt: string;
-  }): Promise<{
-    output: string;
-    tokensIn: number;
-    tokensOut: number;
-    cost: number;
-    timeMs: number;
-  }>;
+  call(input: { role: string; model: string; prompt: string }): Promise<ModelCallResult>;
 }
