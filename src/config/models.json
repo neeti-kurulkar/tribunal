@@ -1,0 +1,4 @@
+{
+  "jon-snow": "nvidia/nemotron-3.5-super-vl:free",
+  "judge-a": "nvidia/nemotron-3.5-super-vl:free"
+}
