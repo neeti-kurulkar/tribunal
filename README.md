@@ -4,7 +4,7 @@ A web app where four advocate agents and three judge agents examine whether Jon 
 
 ## Stack
 
-- TypeScript, with Next.js and Vercel from turn 3
+- Next.js 16, React 19, TypeScript, deployed on Vercel
 - Models via OpenRouter (free models only)
 - Vitest for tests
 
@@ -13,6 +13,16 @@ A web app where four advocate agents and three judge agents examine whether Jon 
 ```bash
 npm install
 ```
+
+## Run the app
+
+Put your OpenRouter key in `.env.local`, on a line `OPENROUTER_API_KEY=...`. Then:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000. Without a key the app still opens, and every role fails with a message saying so.
 
 ## Run tests
 

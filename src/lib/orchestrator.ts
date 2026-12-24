@@ -1,5 +1,6 @@
 import type { AdvocateOutput, ChargeSheet, RoleOutcome, RoleRequest, RunRecord, Version } from './types';
 import { ADVOCATE_IDS, JUDGE_IDS } from './case-loader';
+import { modelFor } from './models';
 
 /** skipped: a judge that was not called because an advocate failed (S8). */
 export type RoleState = 'waiting' | 'working' | 'done' | 'failed' | 'skipped';
@@ -84,7 +85,7 @@ function requestFailed(request: RoleRequest, error: unknown): RoleOutcome {
   return {
     roleId: request.roleId,
     kind: (ADVOCATE_IDS as readonly string[]).includes(request.roleId) ? 'advocate' : 'judge',
-    model: 'unknown',
+    model: modelFor(request.version, request.roleId),
     status: 'failed',
     errors: [message],
     attempts: 0,
