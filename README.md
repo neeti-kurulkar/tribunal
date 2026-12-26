@@ -24,6 +24,14 @@ npm run dev
 
 Open http://localhost:3000. Without a key the app still opens, and every role fails with a message saying so.
 
+## Check the models
+
+```bash
+npm run check:models
+```
+
+Sends the real Jon Snow prompt to every configured model, once each, and reports which replies pass the format check. Uses up to two free requests per model. Free models are often rate-limited by their providers, so a model that fails may work later.
+
 ## Run tests
 
 ```bash

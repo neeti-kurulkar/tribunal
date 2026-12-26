@@ -168,3 +168,4 @@ We verify the code around the models. We don't test whether a verdict is "right"
 | 21 Dec 2026 | Turn 1 loads the case files instead of creating them | Converted from the case pack before the first turn |
 | 22 Dec 2026 | Approved as version 1, with D5 to D7 | Neeti's review |
 | 24 Dec 2026 | Version 2: two versions (S12, D9), runs saved in the browser (D6), one request per role (D10), Claude Code for the build (D11), new turn plan | Instructor's update and Neeti's decisions |
+| 26 Dec 2026 | No change to requirements. Real-model findings and the models in use are recorded in audit/turn-05.md | First real runs |

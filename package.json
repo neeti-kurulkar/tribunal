@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:models": "vite-node scripts/check-models.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

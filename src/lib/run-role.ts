@@ -140,6 +140,11 @@ export async function runRole(input: {
 function describeError(error: unknown): string {
   if (error instanceof Error) {
     if (error.name === 'TimeoutError' || error.name === 'AbortError') return 'the model took too long to reply';
+    if (/^OpenRouter 429\b/.test(error.message)) {
+      if (/per-day|daily/i.test(error.message)) return 'today’s free model limit has been reached; try again tomorrow';
+      return 'the free model is busy at its provider; try again in a few minutes';
+    }
+    if (/^OpenRouter 40[12]\b/.test(error.message)) return 'the server’s model key was refused';
     return error.message;
   }
   return 'the model call failed';

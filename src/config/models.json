@@ -10,11 +10,11 @@
   },
   "2": {
     "jon-snow": "nvidia/nemotron-3.5-super-vl:free",
-    "tyrion-lannister": "z-ai/glm-5.3:free",
+    "tyrion-lannister": "particle-ai/particle-1:free",
     "daenerys-targaryen": "google/gemma-4-31b-it:free",
-    "grey-worm": "prime-intellect/intellect-4:free",
-    "judge-a": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "judge-b": "google/gemma-4-26b-a4b-it:free",
-    "judge-c": "recursive/flint-v1.1:free"
+    "grey-worm": "liquid/lfm-3-1.7b:free",
+    "judge-a": "nvidia/nemotron-3.5-lightning:free",
+    "judge-b": "prime-intellect/intellect-4:free",
+    "judge-c": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
   }
 }
