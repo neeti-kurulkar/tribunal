@@ -54,7 +54,21 @@ Version 2's seventh seat (Daenerys) uses `google/gemma-4-31b-it:free`, which was
 | The limit on runs turned off | 1 |
 | The old swallowed-timeout code | 1 |
 
+## Deployment
+
+Neeti deployed the app on Vercel from the GitHub repository, with `OPENROUTER_API_KEY` set in Vercel's environment settings, not in the code: https://tribunal-gold-one.vercel.app/
+
+Checked on the live app:
+
+- The page loads with the current model setup.
+- No key in the browser: the 8 scripts the page loads (605 KB) and the page itself contain no key-like text, no mention of `OPENROUTER_API_KEY` and no direct call to OpenRouter (S11).
+- The server refuses bad requests with 400 and the reason: an unknown role, a charge sheet with empty fields, and broken JSON. It answered 400, not 503, so the key is set.
+- **A real version 1 run completed:** all seven roles were valid on the first try, the slowest taking 66 seconds, and the whole run took about 2.5 minutes.
+  - Judge A: NOT JUSTIFIED
+  - Judge B: JUSTIFIED
+  - Judge C: NOT JUSTIFIED
+  - The verdict form was open on the result page.
+
 ## Not done yet
 
-- A completed version 2 run with seven different models. This needs one more model that is not rate-limited.
-- Deployment to Vercel, which Neeti does in her account.
+- A completed version 2 run with seven different models. This needs one more model that isn't rate-limited by its provider.

@@ -2,6 +2,10 @@
 
 A web app where four advocate agents and three judge agents examine whether Jon Snow was justified in killing Daenerys Targaryen. Shows each judge's verdict and reasons separately; the user makes the final judgment.
 
+**Live app:** https://tribunal-gold-one.vercel.app/
+
+Two versions: in version 1 one model plays all seven roles; in version 2 each role is played by a different model.
+
 ## Stack
 
 - Next.js 16, React 19, TypeScript, deployed on Vercel
