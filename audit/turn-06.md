@@ -59,7 +59,17 @@ Also checked and not used:
   - Judge A, Judge B and Judge C each ruled NOT JUSTIFIED, each from its own principle.
 - **Spending:** about $0.01 of the $5 used, across all checks and runs.
 
-## Not done yet
+## Live
 
-- Neeti puts the instructor's key in Vercel's environment settings, replacing the old one, and pushes so Vercel redeploys.
-- A real version 2 run on the live app.
+Neeti put the instructor's key in Vercel's environment settings and redeployed. On https://tribunal-gold-one.vercel.app/ (29 December):
+
+- The page lists version 2's seven paid models.
+- **A real version 2 run completed:**
+  - All seven roles were valid on the first try, using seven different models.
+  - About 75 seconds; total cost $0.0033.
+  - Judge A: NOT JUSTIFIED
+  - Judge B: JUSTIFIED
+  - Judge C: NOT JUSTIFIED
+  - The verdict form was open.
+
+Both versions have now completed real runs on the live app: version 1 on 26 December (turn 5), and version 2 here.
