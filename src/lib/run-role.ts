@@ -111,7 +111,9 @@ export async function runRole(input: {
       timestamp: new Date().toISOString(),
     };
     try {
-      const reply = await client.call({ role: roleId, model, prompt });
+      // The retry tells the model why its first reply was rejected. It only ever sees its own reply's faults.
+      const sent = attempt === 1 || errors.length === 0 ? prompt : retryPrompt(prompt, errors);
+      const reply = await client.call({ role: roleId, model, prompt: sent });
       entry.tokensIn = reply.tokensIn;
       entry.tokensOut = reply.tokensOut;
       entry.cost = reply.cost;
@@ -135,6 +137,13 @@ export async function runRole(input: {
   }
 
   return { roleId, kind, model, status: 'failed', errors, attempts: MAX_ATTEMPTS, prompt, calls };
+}
+
+/** Only format faults are worth repeating to the model; a timeout or provider error is not about its answer. */
+export function retryPrompt(prompt: string, errors: string[]): string {
+  const formatFaults = errors.filter((e) => !/took too long|busy|limit|refused|OpenRouter|token allowance/.test(e));
+  if (formatFaults.length === 0) return prompt;
+  return `${prompt}\n\nYour previous reply was rejected for these reasons:\n${formatFaults.map((e) => `- ${e}`).join('\n')}\nReply again with one corrected JSON object.`;
 }
 
 function describeError(error: unknown): string {

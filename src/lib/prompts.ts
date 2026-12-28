@@ -43,12 +43,12 @@ export function buildAdvocatePrompt(chargeSheet: ChargeSheet, profile: AdvocateP
         strongestAgainst: 'the strongest point against your side, stated fairly',
         answer: 'your answer to it',
         doubt: 'one unclear fact or "what if"',
-        closing: 'at most 120 words',
+        closing: 'about 90 words, and never more than 120',
       },
       null,
       2
     ),
-    'Rules: exactly 3 points. Every point cites at least one fact number from the charge sheet, such as "F2". No field may be empty.',
+    'Rules: exactly 3 points. Every point cites at least one fact number from the charge sheet, such as "F2". No field may be empty. The closing must be 120 words or fewer, so aim for about 90.',
   ].join('\n');
 }
 

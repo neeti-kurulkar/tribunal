@@ -29,10 +29,12 @@ describe('S12 - two versions', () => {
     }
   });
 
-  it('only free models are configured (D8)', () => {
-    for (const version of [1, 2] as const) {
-      for (const id of ROLE_IDS) expect(modelFor(version, id)).toMatch(/:free$/);
-    }
+  it('version 1 uses only free models (D8)', () => {
+    for (const id of ROLE_IDS) expect(modelFor(1, id)).toMatch(/:free$/);
+  });
+
+  it('version 2 uses paid models only, so its runs never depend on free-model limits (D12)', () => {
+    for (const id of ROLE_IDS) expect(modelFor(2, id)).not.toMatch(/:free$/);
   });
 
   it('refuses an unknown version before any model call', async () => {

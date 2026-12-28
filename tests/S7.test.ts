@@ -59,6 +59,25 @@ describe('S7 - advocate retry and failure (Jon Snow)', () => {
     expect(outcome.calls.map((c) => c.outcome)).toEqual(['failure', 'success']);
   });
 
+  it('the retry tells the model why its reply was rejected, and nothing else', async () => {
+    const fake = new FakeModelClient(['wrong-content', 'valid']);
+    const outcome = await runRole({ roleId: 'jon-snow', model: MODEL, chargeSheet, client: fake });
+    expect(outcome.status).toBe('done');
+    const [first, second] = fake.calls.map((c) => c.prompt);
+    expect(first).not.toContain('previous reply was rejected');
+    expect(second.startsWith(first)).toBe(true);
+    expect(second).toContain('Your previous reply was rejected');
+    expect(second).toContain('points must be an array of exactly 3 items');
+    // The saved prompt is the role's own prompt, without the retry note.
+    expect(outcome.prompt).toBe(first);
+  });
+
+  it('a timeout is not repeated to the model as a fault in its answer', async () => {
+    const fake = new FakeModelClient(['timeout', 'valid']);
+    await runRole({ roleId: 'jon-snow', model: MODEL, chargeSheet, client: fake });
+    expect(fake.calls[1].prompt).toBe(fake.calls[0].prompt);
+  });
+
   it('never makes a third attempt', async () => {
     const fake = new FakeModelClient(['invalid-json', 'invalid-json', 'valid']);
     await runRole({ roleId: 'jon-snow', model: MODEL, chargeSheet, client: fake });

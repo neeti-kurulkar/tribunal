@@ -69,6 +69,21 @@ Checked on the live app:
   - Judge C: NOT JUSTIFIED
   - The verdict form was open on the result page.
 
+## Recheck for version 2's seventh model, 27 December, 16:00
+
+The free daily limit had reset (0 of 50 used). Each candidate got one attempt with the real Jon Snow prompt (`npm run check:models`):
+
+| Model | Result |
+|---|---|
+| `google/gemma-4-31b-it:free` | 429, "temporarily rate-limited upstream" (Google) |
+| `z-ai/glm-5.3:free` | 429, "temporarily rate-limited upstream" (Z.ai) |
+| `google/gemma-4-26b-a4b-it:free` | 429, "temporarily rate-limited upstream" (Google) |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | 404, not served |
+
+No other text model was on the free list that day. The new entries were aliases of Flint and GLM, or music models. The configuration is unchanged.
+
+Retried the same evening (17:28 to 17:35): one immediate attempt at each of the three candidates, then six more spaced a minute apart, rotating through them. All nine answered 429, "temporarily rate-limited upstream".
+
 ## Not done yet
 
 - A completed version 2 run with seven different models. This needs one more model that isn't rate-limited by its provider.

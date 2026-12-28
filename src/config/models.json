@@ -9,12 +9,12 @@
     "judge-c": "nvidia/nemotron-3.5-super-vl:free"
   },
   "2": {
-    "jon-snow": "nvidia/nemotron-3.5-super-vl:free",
-    "tyrion-lannister": "particle-ai/particle-1:free",
-    "daenerys-targaryen": "google/gemma-4-31b-it:free",
-    "grey-worm": "liquid/lfm-3-1.7b:free",
-    "judge-a": "nvidia/nemotron-3.5-lightning:free",
-    "judge-b": "prime-intellect/intellect-4:free",
-    "judge-c": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    "jon-snow": "thinkingmachines/inkling-2-mini",
+    "tyrion-lannister": "mistralai/mistral-nemo",
+    "daenerys-targaryen": "google/gemma-4-31b-it",
+    "grey-worm": "amazon/nova-micro-v1",
+    "judge-a": "deepseek/deepseek-v4.1-flash-1214",
+    "judge-b": "upstage/solar-mini-4-5",
+    "judge-c": "openai/gpt-oss-120b"
   }
 }

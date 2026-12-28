@@ -101,7 +101,7 @@ The two verdicts get equal visual weight. Don't use green and red for them, beca
 - Next.js with TypeScript, deployed on Vercel.
 - Every model call goes through one client module, which reaches OpenRouter and writes the call log. Nothing else calls a model.
 - Models are called only from the server. The key comes from the environment variable `OPENROUTER_API_KEY`.
-- The model for each role in each version is a setting in one config file. Use free models only.
+- The model for each role in each version is a setting in one config file. Version 1 uses free models; version 2 uses paid models on the instructor's key (D12).
 - Profiles and the charge sheet live as data files, not inside code. Their wording comes from the course's case pack and is not rewritten.
 - One validator per output type, used everywhere that output is checked.
 - One store module holds runs. Each fact about a run is saved in one place only.
@@ -158,6 +158,7 @@ We verify the code around the models. We don't test whether a verdict is "right"
 | D9 | Two versions, picked before each run: one model for all seven roles, or seven different models | Required by the instructor and the updated case pack | Decided by Neeti, 24 Dec |
 | D10 | Each role is a separate server request, and the browser runs the sequence | Keeps every request short enough for the host's time limit | Decided by Neeti, 24 Dec |
 | D11 | From turn 2, the build is done with Claude Code instead of OpenCode | The instructor allowed it because OpenCode kept crashing | Instructor, 24 Dec |
+| D12 | Version 2 uses seven different cheap paid models, through a key from the instructor with a one-off $5 limit. Version 1 stays free. This replaces D8 for version 2 | Free models failed too often: on 26 to 28 December, Gemma 4 and GLM 5.3 were rate-limited on every try, and in a version 2 run on 28 December two free judges failed (one timed out, one was rate-limited). Paid: about $0.004 a run, so $5 is about 1,000 runs | Neeti, with the instructor's key, 28 Dec |
 
 ## 11. Revision log
 
@@ -169,3 +170,5 @@ We verify the code around the models. We don't test whether a verdict is "right"
 | 22 Dec 2026 | Approved as version 1, with D5 to D7 | Neeti's review |
 | 24 Dec 2026 | Version 2: two versions (S12, D9), runs saved in the browser (D6), one request per role (D10), Claude Code for the build (D11), new turn plan | Instructor's update and Neeti's decisions |
 | 26 Dec 2026 | No change to requirements. Real-model findings and the models in use are recorded in audit/turn-05.md | First real runs |
+| 28 Dec 2026 | D12: one paid model in version 2, on the instructor's key | The seventh free model was never available |
+| 28 Dec 2026 | D12 widened: all seven version 2 seats paid | Free judges failed in a real version 2 run |
